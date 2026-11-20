@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "nginx",
-      "image": "nginx:latest",
+      "image": "nginx:1.31.9",
       "isMain": true,
       "internalPort": "80",
       "volumes": [

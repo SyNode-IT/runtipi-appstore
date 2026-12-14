@@ -3,13 +3,13 @@
   "services": [
     {
       "name": "mediamtx",
-      "image": "bluenviron/mediamtx:1.15.6",
+      "image": "bluenviron/mediamtx:1.22.1",
       "hostname": "mediamtx",
       "isMain": true,
       "internalPort": "8889",
       "environment": [
         {
-          "key": "MTX_PROTOCOLS",
+          "key": "MTX_RTSPTRANSPORTS",
           "value": "tcp"
         },
         {

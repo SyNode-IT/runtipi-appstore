@@ -7,8 +7,8 @@
   "port": 5001,
   "exposable": false,
   "dynamic_config": true,
-  "version": "1.37.0",
-  "tipi_version": 5,
+  "version": "1.42.0",
+  "tipi_version": 6,
   "categories": [
     "ai",
     "utilities"

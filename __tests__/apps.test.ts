@@ -1,9 +1,9 @@
 import { expect, test, describe } from "bun:test";
 import { appInfoSchema, dynamicComposeSchema } from '@runtipi/common/schemas'
-import { fromError } from 'zod-validation-error';
 import fs from 'node:fs'
 import path from 'node:path'
 import YAML from 'yaml'
+import { type } from "arktype";
 
 const getApps = async () => {
   const appsDir = await fs.promises.readdir(path.join(process.cwd(), 'apps'))
@@ -53,14 +53,14 @@ describe("each app should have a valid config.json", async () => {
   for (const app of apps) {
     test(`app ${app} should have a valid config.json`, async () => {
       const fileContent = await getFile(app, 'config.json')
-      const parsed = appInfoSchema.omit({ urn: true }).safeParse(JSON.parse(fileContent || '{}'))
+      const parsed = appInfoSchema.omit('urn')(JSON.parse(fileContent || '{}'))
 
-      if (!parsed.success) {
-        const validationError = fromError(parsed.error);
+      if (parsed instanceof type.errors) {
+        const validationError = parsed.summary;
         console.error(`Error parsing config.json for app ${app}:`, validationError.toString());
       }
 
-      expect(parsed.success).toBe(true)
+      expect(parsed instanceof type.errors).toBe(false)
     })
   }
 })
@@ -132,14 +132,14 @@ describe("each app should have a valid compose file", async () => {
         return
       }
 
-      const parsed = dynamicComposeSchema.safeParse(JSON.parse(legacyCompose || '{}'))
+      const parsed = dynamicComposeSchema(JSON.parse(legacyCompose || '{}'))
 
-      if (!parsed.success) {
-        const validationError = fromError(parsed.error);
+      if (parsed instanceof type.errors) {
+        const validationError = parsed.summary;
         console.error(`Error parsing compose file for app ${app}:`, validationError.toString());
       }
 
-      expect(parsed.success).toBe(true)
+      expect(parsed instanceof type.errors).toBe(false)
     })
   }
 });

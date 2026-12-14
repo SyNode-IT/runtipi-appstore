@@ -7,7 +7,9 @@
   "addLabels": [
     "renovate"
   ],
-  "enabledManagers": ["regex"],
+  "enabledManagers": [
+    "regex"
+  ],
   "automergeStrategy": "rebase",
   "customManagers": [
     {
@@ -17,6 +19,16 @@
       ],
       "matchStrings": [
         "\"image\": \"(?<depName>.*?):(?<currentValue>.*?)\","
+      ],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "fileMatch": [
+        "^.*docker-compose\\.yml$"
+      ],
+      "matchStrings": [
+        "image: ['\"]?(?<depName>[^:'\"\\s]+):(?<currentValue>[^'\"\\s]+)['\"]?"
       ],
       "datasourceTemplate": "docker"
     }
@@ -47,6 +59,18 @@
         "redis"
       ],
       "enabled": false
+    },
+    {
+      "matchFileNames": [
+        "apps/n8n-sandbox/**"
+      ],
+      "groupName": "n8n-sandbox"
+    },
+    {
+      "matchFileNames": [
+        "apps/wazuh-runtipi/**"
+      ],
+      "groupName": "wazuh-runtipi"
     }
   ],
   "postUpgradeTasks": {
